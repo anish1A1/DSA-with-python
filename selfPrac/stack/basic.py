@@ -112,3 +112,39 @@ def adj_removal_2(s):
     return ''.join(stack)
 print(adj_removal_2("azxxzy"))
 print(adj_removal_2("abbaca"))
+
+
+# Designing a stack
+
+class MinStack:
+    
+    def __init__(self):
+        self.stack = []
+        self.min_stack = []
+    
+    def push(self, value:int):
+        self.stack.append(value)
+        if not self.min_stack or self.min_stack[-1] >= value:
+            self.min_stack.append(value)
+        
+    def pop(self) :
+        cur_val = self.stack.pop()
+        if self.min_stack[-1] == cur_val:
+            self.min_stack.pop()
+        return cur_val
+    
+    def top(self):
+        return self.stack[-1]
+    
+    def getMin(self):
+        return self.min_stack[-1]
+    
+obj = MinStack()
+obj.push(-2)
+obj.push(0)
+obj.push(-3)
+
+print(obj.getMin())  # -3
+obj.pop()            # removes -3
+print(obj.top())     # 0
+print(obj.getMin())  # -2
