@@ -203,3 +203,27 @@ print(checkFlagColour(nums = [2,0,2,1,1,0]))
 print(checkFlagColour(nums = [2,0,1]))
 
 
+
+# Container with most water
+
+from typing import List
+def cont_with_most_water(height: List[int]):
+    left = 0
+    right =len(height) - 1
+    max_area = 0
+    
+    while left < right:
+        
+        area = (right - left) * min(height[left], height[right])
+        max_area = max(area, max_area)
+        
+        if height[left] < height[right]:
+            left += 1
+        elif height[right] < height[left]:
+            right -= 1
+        else:
+            left +=1 
+    return max_area
+
+print(cont_with_most_water([1,8,6,2,5,4,8,3,7]))
+
