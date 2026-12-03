@@ -48,3 +48,27 @@ print(backspace("ab#c", "ad#c"))   # True
 print(backspace("ab##", "c#d#"))   # True
 print(backspace("a#c", "b"))       # False
 
+# Next Greater Element 1
+
+def next_greater_for_nums1_val(nums1, nums2):
+    stack = []
+    i,j = 0,0
+    
+    while i < len(nums1) and j < len(nums2):
+        if nums1[i] == nums2[j]:
+    
+
+def next_great_brute(nums1, nums2):
+    stack = [-1] * len(nums1)
+    value1 = {val:id for id,val in enumerate(nums1)}
+    
+    for i in range(len(nums2)):
+        if nums2[i] not in value1:
+            continue
+        for j in range(i+ 1, len(nums2)):
+            if nums1[i] >nums2[j]:
+                idx = value1[nums2[i]]
+                    
+                    
+    pass
+# need to watch a tutorial of it....
