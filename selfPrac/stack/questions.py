@@ -139,3 +139,27 @@ def brute_next_greater_1(nums1, nums2):
 
 print(brute_next_greater_1([4,1,2], [1,3,4,2]))  # [-1, 3, -1]
 print(brute_next_greater_1([2,4], [1,2,3,4]))    # [3, -1]
+
+
+
+# next greater temperature 
+
+def dailyTemperature(temperature):
+    stack = []
+    result = [0] * len(temperature)
+    
+    for i in range(len(temperature)):
+        while stack and temperature[i] > temperature[stack[-1]]:
+            prev_index = stack.pop()
+            result[prev_index] = i - prev_index
+        
+        stack.append(i)
+    return result
+
+# Example tests
+print(dailyTemperature([73,74,75,71,69,72,76,73]))  
+# Output: [1,1,4,2,1,1,0,0]
+print(dailyTemperature([30,40,50,60]))  
+# Output: [1,1,1,0]
+print(dailyTemperature([30,60,90]))  
+# Output: [1,1,0]
