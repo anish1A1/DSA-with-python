@@ -163,3 +163,45 @@ print(dailyTemperature([30,40,50,60]))
 # Output: [1,1,1,0]
 print(dailyTemperature([30,60,90]))  
 # Output: [1,1,0]
+
+
+
+
+# Next Greater Element 2
+# Circular Array.
+
+def next_greater_2(nums):
+    stack = []
+    result = [-1] * len(nums)
+    n = len(nums)
+    
+    for i in range(2 * n):
+        num = nums[i % n]
+        while stack and num > nums[stack[-1]]:
+            indx = stack.pop()
+            result[indx] = num
+            break
+        
+        if i < n:
+            stack.append(i)
+            
+    return result
+print(next_greater_2([1,2,1]))
+
+def next_greater_2_re(nums):
+    result = [-1] * len(nums)
+    stack = []
+    n = len(nums)
+    
+    for i in range(2* n):
+        num = nums[i % n]
+        
+        while stack and num > nums[stack[-1]]:
+            prev_indx = stack.pop()
+            result[prev_indx] = num
+            
+        if i < n:
+            stack.append(i)
+    return result
+
+print(next_greater_2_re([1,2,1]))
