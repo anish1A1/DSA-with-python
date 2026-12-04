@@ -49,15 +49,48 @@ print(backspace("ab##", "c#d#"))   # True
 print(backspace("a#c", "b"))       # False
 
 # Next Greater Element 1
-
+print("Next Greater 1 optimal ")
 def next_greater_for_nums1_val(nums1, nums2):
+    result = [-1] * len(nums1)
     stack = []
-    i,j = 0,0
+    hash_nums1 = {value: index for index, value in enumerate(nums1)}
     
-    while i < len(nums1) and j < len(nums2):
-        if nums1[i] == nums2[j]:
-            pass
+    for i in range(len(nums2)):
+        current_value = nums2[i]
+        while stack and current_value > stack[-1]:
+            prev_value = stack.pop()
+            index = hash_nums1[prev_value]
+            result[index] = current_value
+        
+        if current_value in nums1:
+            stack.append(current_value)
+            
+    return result
 
+print(next_greater_for_nums1_val([4,1,2], [1,3,4,2]))  # [-1, 3, -1]
+print(next_greater_for_nums1_val([2,4], [1,2,3,4]))    # [3, -1]
+
+
+# retry
+def next_greater1(nums1, nums2):
+    result = [-1] * len(nums1)
+    stack = []
+    hash_nums1 = {value:index for index, value in enumerate(nums1)}
+    
+    for i in range(len(nums2)):
+        current_value = nums2[i]
+        while stack and current_value > stack[-1]:
+            prev_value = stack.pop()
+            index = hash_nums1[prev_value]
+            result[index] = prev_value
+
+
+        if current_value in stack:
+            stack.append(current_value)
+
+    return result
+
+print("Next Greater 1 problem brute soln.")
 def next_great_brute(nums1, nums2):
     
     result = [-1] * len(nums1)
@@ -82,4 +115,27 @@ def next_great_brute(nums1, nums2):
 
 print(next_great_brute([4,1,2], [1,3,4,2]))  # [-1, 3, -1]
 print(next_great_brute([2,4], [1,2,3,4]))    # [3, -1]
-# need to watch a tutorial of it....
+
+# Time Complexity 0(nums1 * nums2)
+# Space Complexity 0(nums1)
+
+# Retry brute force next greater 1 problem.
+
+def brute_next_greater_1(nums1, nums2):
+    
+    result = [-1] * len(nums1)
+    hash_nums1 = {value:index for index, value in enumerate(nums1)}
+    
+    for i in range(len(nums2)):
+        if nums2[i] not in nums1:
+            continue
+        
+        for j in range(i+1, len(nums2)):
+            if nums2[i] < nums2[j]:
+                index = hash_nums1[nums2[i]]
+                result[index] = nums2[j]
+                break
+    return result
+
+print(brute_next_greater_1([4,1,2], [1,3,4,2]))  # [-1, 3, -1]
+print(brute_next_greater_1([2,4], [1,2,3,4]))    # [3, -1]
