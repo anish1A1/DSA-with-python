@@ -56,19 +56,30 @@ def next_greater_for_nums1_val(nums1, nums2):
     
     while i < len(nums1) and j < len(nums2):
         if nums1[i] == nums2[j]:
-    
+            pass
 
 def next_great_brute(nums1, nums2):
-    stack = [-1] * len(nums1)
-    value1 = {val:id for id,val in enumerate(nums1)}
+    
+    result = [-1] * len(nums1)
+    hashmap_num1 = {num:index for index,num in enumerate(nums1)}  
+    
+    # we store the value, index in hashmap
+    # so when looping in nums2 when we find element > nums1 value. We use that value of i to get nums1 position.
     
     for i in range(len(nums2)):
-        if nums2[i] not in value1:
+        if nums2[i] not in hashmap_num1:
             continue
-        for j in range(i+ 1, len(nums2)):
-            if nums1[i] >nums2[j]:
-                idx = value1[nums2[i]]
-                    
-                    
-    pass
+        
+        for j in range(i + 1, len(nums2)):
+            if nums2[j] > nums2[i]:
+                # nums2[i] is the same value inside nums1 so need to find next greater.
+                
+                index = hashmap_num1[nums2[i]]
+                result[index] = nums2[j]
+                break
+            
+    return result
+
+print(next_great_brute([4,1,2], [1,3,4,2]))  # [-1, 3, -1]
+print(next_great_brute([2,4], [1,2,3,4]))    # [3, -1]
 # need to watch a tutorial of it....
