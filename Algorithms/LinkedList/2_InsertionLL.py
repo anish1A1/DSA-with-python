@@ -48,7 +48,7 @@ class LinkedList:
         # there is a target
         print(f"Inserted {data} after {target}")
         new_node.next = temp.next
-        temp.next = new_node.next
+        temp.next = new_node
        
        
     def insert_at_position(self, pos, data):
