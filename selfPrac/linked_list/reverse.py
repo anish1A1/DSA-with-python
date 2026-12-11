@@ -16,7 +16,7 @@ class LinkedList:
         new_node.next = self.head
         self.head = new_node
         print("added a node", self.head.data)
-        
+        # This needs to be watched from youtube..
     def reverse(self):
         ##to do
         pass 
