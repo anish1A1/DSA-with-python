@@ -20,4 +20,5 @@ class LinkedList:
     def reverse(self):
         ##to do
         pass 
+    #   THIS WILLL BE done from the real working file of Linked List
         
