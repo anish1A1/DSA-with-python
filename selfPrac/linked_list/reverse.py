@@ -18,8 +18,48 @@ class LinkedList:
         print("added a node", self.head.data)
         # This needs to be watched from youtube..
     def reverse(self):
-        ##to do
-        pass 
-    #   THIS WILLL BE done from the real working file of Linked List
         
-        # Tommorow it will be donew for sure
+        if self.head is None:
+            print("No Elements to reverse")
+            return
+        current = self.head
+        prev = None
+        while current:
+            new_node = current.next
+            current.next = prev
+            prev = current
+            current = new_node
+        self.head = prev
+        return prev
+
+    def display(self):
+        if self.head is None:
+            print('Add first to display')
+            return
+        temp = self.head
+        
+        while temp:
+            print(temp.data, end=' -> ')
+            temp = temp.next
+        print('None')
+            
+
+# Create nodes manually
+
+ll = LinkedList()
+ll.insert_at_first(10)
+ll.insert_at_first(20)
+ll.insert_at_first(30)
+ll.insert_at_first(5)
+
+print("Before reversal:")
+ll.display()
+
+# Reverse
+ll.reverse()
+
+print("After reversal:")
+ll.display()
+
+print('\n')
+
