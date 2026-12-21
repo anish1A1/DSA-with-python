@@ -65,4 +65,6 @@ class Solution:
         pass
     # Watch in Youtube reverse only takes (n) then again 0(n) in this function 
     
-    # There were things that didn't worked
+    # today did nothing too
+    
+    
