@@ -63,8 +63,8 @@ class Solution:
     
     def add_two_LL(l1, l2):
         pass
-    # Watch in Youtube reverse only takes (n) then again 0(n) in this function 
-    
-    # today did nothing too
+   
+   
+#    wow it din't worked
     
     
