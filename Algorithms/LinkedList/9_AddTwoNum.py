@@ -48,6 +48,7 @@ class Solution:
         print(f"{self.head.val} added")
     
     def reverse(self):
+        # This function will not be needed
         if self.head is None:
             print("Head is empty")
             return
@@ -65,6 +66,4 @@ class Solution:
         pass
    
    
-#    wow it din't worked
-    
     
