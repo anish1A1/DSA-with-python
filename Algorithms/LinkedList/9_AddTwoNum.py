@@ -48,7 +48,6 @@ class Solution:
         print(f"{self.head.val} added")
     
     def reverse(self):
-        # This function will not be needed
         if self.head is None:
             print("Head is empty")
             return
@@ -64,6 +63,8 @@ class Solution:
     
     def add_two_LL(l1, l2):
         pass
+    
+    # we will learn from newetc ode io
    
    
     
