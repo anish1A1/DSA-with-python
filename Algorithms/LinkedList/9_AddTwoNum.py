@@ -64,7 +64,6 @@ class Solution:
     def add_two_LL(l1, l2):
         pass
     
-    # we will learn from newetc ode io
-   
+    # skiped this problem
    
     
