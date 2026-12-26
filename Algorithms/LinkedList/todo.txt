@@ -1,3 +1,7 @@
+Level 1:
+Add, deletion, display
+loop, reverse
+
 Level 2 — Two Pointers
 5. Middle of Linked List ⭐
 6. Linked List Cycle ⭐
