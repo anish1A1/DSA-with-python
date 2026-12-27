@@ -66,4 +66,4 @@ class Solution:
     
     # skiped this problem
    
-    
+    # this was a bit not understandable
