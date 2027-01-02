@@ -74,7 +74,7 @@ from typing import Optional
 class ListNode:
     def __init__(self, x):
         self.val = x
-        self.next = None
+        self.next: Optional["ListNode"] = None
 
 
 class LinkedList:
@@ -176,7 +176,7 @@ Suppose List A has 2 unique nodes and List B has 3 unique nodes, and they join a
 • List B: 5 -> 6 -> 1 -> 8 -> 4 -> 5 -> None (length 6)
 Watch what happens at each step:
 
-Step	pA position	pB position	What happened?
+Step  pA position	pB position	What happened?
 Start	4 (A)	5 (B)	Both start at their own heads
 1	1 (A)	    6 (B)	Both move .next
 2	8 (shared)	1 (B)	Both move .next
